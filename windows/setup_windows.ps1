@@ -1,6 +1,6 @@
 # One-time Windows setup: .venv + CPU PyTorch + requirements + tests. Live output, also logged.
 $ErrorActionPreference = "Continue"
-Set-Location -Path $PSScriptRoot
+Set-Location -Path (Split-Path -Parent $PSScriptRoot)
 New-Item -ItemType Directory -Force -Path logs | Out-Null
 Start-Transcript -Path logs\setup_windows.log -Force | Out-Null
 if (Get-Command py -ErrorAction SilentlyContinue) { $py = "py"; $pa = @("-3") } else { $py = "python"; $pa = @() }
@@ -20,4 +20,4 @@ if ($LASTEXITCODE -ne 0) {
 Write-Host "== Tests"
 & $vp -m tests.run
 Stop-Transcript | Out-Null
-Write-Host "`nSetup finished. Next run:  train.bat d1 transolver --smoke"
+Write-Host "`nSetup finished. Next run:  windows\train.bat d1 transolver --smoke"

@@ -48,7 +48,7 @@ AI-assisted CAE: honest blind testing, traceable numbers, HyperView-ready output
 
 - Input: a NAFEMS case folder, or any `.vtu`/`.vtp` shell mesh plus load [N] and thickness [mm].
 - Output per case: `model.fem` + `results.hwascii` (HyperView), `prediction.vtu` (ParaView), `report.md/json`.
-- With an ensemble: mean field, member spread, and a **95 % band on the peak error**:
+- With an ensemble: mean field, member spread, and a **calibrated band on the peak error** (90 % target coverage):
   `band = sqrt(floor² + (1.96 · spread)²)`. `floor` is fitted split-conformally on the validation cases
   (`scripts/calibrate_trust.py`; it refuses blind cases) and stored per ensemble in
   `results/calibration/<ensemble>/trust_calibration.json`.

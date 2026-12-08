@@ -1,7 +1,7 @@
 # Full comparison campaign: tests, then Transolver and MeshGraphNet on D1-D6 with equal time budgets.
 # Every run logs to runs\<pack>\<model>\seed0\train.log; overall progress in logs\campaign.log.
 param([int]$Minutes = 20, [int]$MinutesD6 = 45, [string]$Packs = "d1,d2,d3,d4,d5,d6", [string]$Models = "transolver,mgn")
-Set-Location -Path $PSScriptRoot
+Set-Location -Path (Split-Path -Parent $PSScriptRoot)
 $vp = ".venv\Scripts\python.exe"
 New-Item -ItemType Directory -Force -Path logs | Out-Null
 function Note($m) { $line = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $line; Add-Content -Path logs\campaign.log -Value $line -Encoding utf8 }

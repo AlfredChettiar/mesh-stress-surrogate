@@ -1,4 +1,6 @@
-# Blind validation of `/kaggle/working/runs/all/transolver/20261201-025624_9ddb83b_seed0/model.pt`
+# Blind validation of the 4-seed Transolver ensemble `20261201-025624_9ddb83b` (seeds 0–3)
+
+The trust column is the grade before calibration. Calibrated grades and bands: [calibrated.md](calibrated.md).
 
 Cases never used for training or model selection (mesh-grouped split, data/splits.json).
 

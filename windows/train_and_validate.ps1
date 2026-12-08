@@ -1,7 +1,7 @@
 # Train one model locally, then validate it on blind-test meshes (never used for training or model selection).
 # Results: runs\<pack>\<model>\<run_id>\ (training) and validation\<pack>_<model>_<run_id>\ (HyperView files + summary).
 param([string]$Pack = "d1", [string]$Model = "transolver", [int]$Minutes = 45, [string]$Blind = "d1,d4")
-Set-Location -Path $PSScriptRoot
+Set-Location -Path (Split-Path -Parent $PSScriptRoot)
 $vp = ".venv\Scripts\python.exe"
 New-Item -ItemType Directory -Force -Path logs | Out-Null
 function Note($m) { $line = "$(Get-Date -Format 'HH:mm:ss') $m"; Write-Host $line; Add-Content -Path logs\campaign.log -Value $line -Encoding utf8 }
