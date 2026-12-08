@@ -26,7 +26,7 @@ Next: tune Transolver (lower LR / longer patience) + 3-seed ensemble for uncerta
 ## Update: tuned Transolver, 4-seed ensemble (Kaggle 2x T4, code `9ddb83b`)
 
 Learning rate 5e-4 (was 1e-3), patience 200 epochs (was 80), 60 min per seed; same split and 30 blind cases.
-Validation overall per seed 0.989–0.991 (first run 0.979).
+Per-seed validation logs were not kept in the repository; only the ensemble results below are committed.
 
 | Pack | Field R² mean (min) | Peak error mean (max) |
 |---|---|---|
@@ -51,8 +51,8 @@ misses shared bias, so the uncertainty needs a calibrated floor from validation 
 
 ### Calibrated trust grade (2026-12-01)
 
-The 95 % peak band is now sqrt(floor² + (1.96 · spread)²), with the floor fitted split-conformally on the 24
-**validation** cases (21 meshes; blind cases are refused by the fit). Run on the laptop CPU with the same four
+The peak band is now sqrt(floor² + (1.96 · spread)²), with the floor fitted split-conformally on the 24
+**validation** cases for 90 % coverage (21 meshes; blind cases are refused by the fit). Run on the laptop CPU with the same four
 Kaggle checkpoints (`predict.py --val`, then `scripts/calibrate_trust.py`).
 
 - Floor **6.35 %** of the predicted peak; 23 of 24 validation cases inside their band

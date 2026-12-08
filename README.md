@@ -10,6 +10,8 @@ Write-up with all figures: [alfredchettiar.github.io](https://alfredchettiar.git
 
 ## Results (30 blind cases, never used for training or model selection)
 
+D1, D2 and D4 share meshes, so the 30 blind cases cover 21 unique geometries.
+
 | Model | Field R² mean (worst) | Peak-stress error mean (worst) |
 |---|---|---|
 | MeshGraphNet, single run | 0.968 (0.650) | 8.9 % (52.2 %) |
@@ -18,12 +20,14 @@ Write-up with all figures: [alfredchettiar.github.io](https://alfredchettiar.git
 
 - 25 of 30 peaks within 5 % of FEA, all 30 within 10 %.
 - About 2.3 s per case on a CPU for all four ensemble members (median).
-- Calibrated 95 % peak band: 26 of 30 blind peaks fall inside it. Grades: 28 MEDIUM, 2 LOW, none HIGH.
+- Calibrated peak band (target 90 % coverage, fitted on validation cases): 26 of 30 blind peaks fall inside it
+  (20 of 21 geometries); the 4 misses are one geometry, see Limitations. Grades: 28 MEDIUM, 2 LOW, none HIGH.
 - Transolver was chosen over MeshGraphNet because MeshGraphNet fails on new plate proportions (D3: R² 0.65, peak
   error up to 52 %).
 
 Per-pack tables and their source files: [`docs/results_blind_comparison.md`](docs/results_blind_comparison.md).
-Every number comes from a committed file under `results/validation/`.
+Every number comes from a committed file under [`results/validation/`](results/validation/) and
+[`results/calibration/`](results/calibration/).
 
 ## How it works
 
@@ -36,8 +40,8 @@ Every number comes from a committed file under `results/validation/`.
    covers all loads and sizes ([`src/meshdata.py`](src/meshdata.py)).
 4. **Models:** Transolver (physics attention) and MeshGraphNet (message passing), plain PyTorch
    ([`src/nn/models.py`](src/nn/models.py)); a per-pack POD + Gaussian-process baseline in [`src/model.py`](src/model.py).
-5. **Trust:** ensemble spread plus a floor fitted split-conformally on validation cases only gives a 95 % peak
-   band and a HIGH / MEDIUM / LOW grade; out-of-range inputs force LOW ([`src/trust.py`](src/trust.py)).
+5. **Trust:** ensemble spread plus a floor fitted split-conformally on validation cases only gives a peak band
+   with 90 % target coverage and a HIGH / MEDIUM / LOW grade; out-of-range inputs force LOW ([`src/trust.py`](src/trust.py)).
 6. **Delivery:** [`predict.py`](predict.py) writes an OptiStruct `.fem` + Altair `.hwascii` for HyperView, a
    `.vtu` for ParaView, and a per-case report.
 
@@ -45,21 +49,31 @@ Full specification: [`SPEC.md`](SPEC.md).
 
 ## Run it
 
-Windows: run `setup_windows.bat` once (creates `.venv`, installs CPU PyTorch and `requirements-dev.txt`), then
-put the NAFEMS packs under `train/`.
+Windows: run `windows\setup_windows.bat` once (creates `.venv`, installs CPU PyTorch and `requirements-dev.txt`).
+Linux / macOS: `pip install torch -r requirements-dev.txt`. Then download the
+AIPhysics.org NAFEMS plate-with-hole packs into `train/` (d1 to d6; the notebooks do the same):
+
+```
+mkdir train
+curl -sSfL https://aiphysics-public-datasets-prod.s3.us-east-2.amazonaws.com/plate-with-hole/nafems-d1-train-v1.tar.gz | tar xz -C train
+```
+
+Trained checkpoints are not in the repository: train the four ensemble members first (see Training below) and
+pass them with `--model`.
 
 ```
 # predict one NAFEMS case
-predict.bat --case train\plate-with-hole-nafems-d4-train-v1\cases\case3_Train412
+windows\predict.bat --case train\plate-with-hole-nafems-d4-train-v1\cases\case3_Train412
 
 # any shell mesh (units mm, N, MPa)
 python predict.py --mesh my_plate.vtu --load-N 100000 --thickness-mm 5
 
 # re-run the blind test
-python predict.py --blind d1,d2,d3,d4,d5,d6
+python predict.py --blind d1,d2,d3,d4,d5,d6 --model <m0> <m1> <m2> <m3>
 ```
 
-Training: `train_and_validate.bat` locally, or the Kaggle / Colab notebooks in [`notebooks/`](notebooks/).
+Training: `python -m src.nn.train --pack all --model transolver --seed <k>` (or
+`windows\train_and_validate.bat`) locally, or the Kaggle / Colab notebooks in [`notebooks/`](notebooks/).
 Tests: `python -m pytest tests`.
 
 ## Limitations
@@ -73,3 +87,7 @@ Tests: `python -m pytest tests`.
 
 Per-case extrapolation check, then an OptiStruct `.fem` / `.h3d` reader with 2D and 3D elements, and
 GeoTransolver.
+
+## License
+
+Code: [MIT](LICENSE). The NAFEMS datasets are AIPhysics.org's and are not included here.

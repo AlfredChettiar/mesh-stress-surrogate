@@ -13,7 +13,6 @@ trust grade (HIGH / MEDIUM / LOW).
 ## Hard rules
 
 - **Never submit anything to the AIPhysics/NAFEMS leaderboard.** Compare only against published numbers.
-  `plugin_template/`, `scripts/package_submission.py` and `docs/submission_contract.md` are history; do not use them.
 - **Blind-test cases (role `test` in `data/splits.json`) are never used for training, checkpoint selection or
   calibration.** The split is grouped by geometry because D1, D2 and D4 share meshes; never re-split by case.
 - **Traceability:** every reported number must come from a committed results file. Run IDs are
@@ -62,7 +61,7 @@ python -m scripts.make_colab_notebook && python -m scripts.make_kaggle_notebook 
 pytest -q            # or: python -m tests.run (no pytest needed; used on Kaggle)
 ```
 
-On the Windows laptop, use `.venv\Scripts\python.exe` (set up by `setup_windows.bat`, CPU PyTorch).
+On the Windows laptop, use `.venv\Scripts\python.exe` (set up by `windows\setup_windows.bat`, CPU PyTorch).
 
 ## Compute
 

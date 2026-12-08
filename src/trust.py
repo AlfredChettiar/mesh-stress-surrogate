@@ -1,7 +1,7 @@
 """Calibrated trust grade for ensemble peak-stress predictions.
 
 The ensemble spread alone misses a bias that all members share (e.g. the 217 mm-hole geometry: spread
-under 1 %, peak 8 % high). So the 95 % band on the peak error gets a floor fitted on VALIDATION residuals:
+under 1 %, peak 8 % high). So the band on the peak error gets a floor fitted on VALIDATION residuals:
 
     band = sqrt(floor^2 + (z * spread)^2)            [percent of the predicted peak]
 
@@ -36,7 +36,7 @@ def ensemble_stamp(model_path: str) -> str:
 
 
 def peak_band_pct(spread_pct: float, floor_pct: float, z: float = TrustConfig.z) -> float:
-    """95 % band on the peak error, percent of the predicted peak."""
+    """Calibrated band on the peak error (target coverage `TrustConfig.coverage`), percent of the predicted peak."""
     return math.hypot(floor_pct, z * spread_pct)
 
 

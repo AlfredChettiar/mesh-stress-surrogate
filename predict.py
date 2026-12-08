@@ -1,6 +1,6 @@
 """Apply a trained mesh surrogate to any plate mesh and write HyperView files. Standalone: not used by training.
 
-Usage (Windows: predict.bat ...):
+Usage (Windows: windows\predict.bat ...):
   python predict.py --case train/plate-with-hole-nafems-d4-train-v1/cases/case3_Train412
   python predict.py --mesh my_plate.vtu --load-N 100000 --thickness-mm 5 [--load-axis z]
   [--model runs/d1/transolver/seed0/model.pt] [--out predictions]
